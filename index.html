@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&amp;display=swap" rel="stylesheet">
 <style id="css">
 /* VOICE everyday, tender: calm, warm, few hues, plenty of air
-   IDEA a couple's road logbook: where we are today and the stations ahead
+   IDEA a couple's road logbook: gratitude first, then where we are and the stations ahead
    PICTURE a road climbing toward a 2031 sun, stations at 90 days, 1-3 and 5-10 years with live progress rings
    COLOUR twilight blue band, white ground, coral for her, blue for him, gold for progress
    TYPE DM Serif Display + Nunito Sans
@@ -67,21 +67,14 @@ label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 .chip.J{background:color-mix(in srgb,var(--gold) 26%,transparent);color:light-dark(#7a5300,#f6cf7c)}
 .muted{color:var(--mut)}
 .small{font-size:14px}
-.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.aside{background:var(--panel);border-radius:16px;padding:22px}
-.aside ul{padding-left:20px;margin:8px 0 18px}
-@media(min-width:900px){.aside{position:sticky;top:84px}}
-ol.agenda{list-style:none;margin:0;padding:0}
-.step{display:grid;grid-template-columns:44px 5.2em minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
-.step label{display:flex;justify-content:center;padding-top:4px;min-height:44px;cursor:pointer}
-.tm b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;white-space:nowrap}
-.tm small{color:var(--mut);font-size:14px;white-space:nowrap}
-.step.ok h3,.step.ok .tm b{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
-.step ul{margin:6px 0 0;padding-left:20px}
-.step .go{font-weight:700;color:var(--coral)}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.note h3{margin-bottom:6px}
+.grat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.gcol{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ella);border-radius:16px;padding:clamp(18px,2.5vw,28px)}
+.gcol.B{border-top-color:var(--el)}
+.gl{list-style:none;margin:14px 0 6px;padding:0;counter-reset:g}
+.gl li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;align-items:start;margin-bottom:12px;counter-increment:g}
+.gl li::before{content:counter(g);font-family:"DM Serif Display",Georgia,serif;font-size:34px;line-height:1;color:var(--ella);text-align:center;padding-top:6px}
+.gcol.B .gl li::before{color:var(--el)}
+.gl textarea{min-height:64px}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .colh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:12px}
 .colh small{color:var(--mut);font-size:14px;white-space:nowrap}
@@ -105,26 +98,9 @@ ol.agenda{list-style:none;margin:0;padding:0}
 .sl .A input{accent-color:var(--ella)}
 .sl .B input{accent-color:var(--el)}
 .insight{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:16px}
-.rits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.rit{border-top:3px solid var(--coral);padding-top:14px}
-.rit .when{font-weight:800;color:var(--coral);font-size:15px}
-.rit ol{padding-left:20px;margin:8px 0 0}
-.logs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
-.entry{border-top:1px solid var(--line);padding:14px 0}
-.entry .eh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.entry dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:8px 0 0}
-.entry dt{font-weight:700;color:var(--mut);font-size:15px}
-.entry dd{margin:0}
-.del{margin-left:auto}
-.empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut)}
-.jarwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
-.jar{height:clamp(280px,30vw,360px)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.win{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:4px 14px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
-.win time{font-weight:700;white-space:nowrap;font-size:15px;color:var(--mut)}
 .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
 .idea{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;min-height:44px}
+.idea input{flex:none}
 .idea.dn span{color:var(--mut);text-decoration:line-through}
 .idea.pick{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 35%,transparent)}
 .ov{position:fixed;inset:0;background:rgba(10,14,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
@@ -134,9 +110,9 @@ ol.agenda{list-style:none;margin:0;padding:0}
 #toast[hidden]{display:none}
 #toast button{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
 footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:1000px){.rits{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.cols,.board,.wheelgrid,.logs,.jarwrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.rits,.notes,.two{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:36px 4.3em minmax(0,1fr);gap:10px}.tm b{font-size:22px}.sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sl .an{grid-column:1/-1;font-weight:700;margin-top:6px}.sl .hd0{display:none}.win{grid-template-columns:minmax(0,1fr) auto}.win time{grid-column:1/-1}}
+@media(max-width:900px){.board,.wheelgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sl .an{grid-column:1/-1;font-weight:700;margin-top:6px}.sl .hd0{display:none}}
 </style>
 </head>
 <body>
@@ -146,75 +122,32 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
   <div class="top">
    <div>
     <h1>Nuestra ruta de pareja</h1>
-    <p>Metas a 90 días, 1 a 3 años y 5 a 10 años, con rituales para revisarlas y un frasco para celebrar lo logrado.</p>
+    <p>Lo que valoramos del otro, cómo estamos hoy y las metas que elegimos para los próximos 90 días, 1 a 3 años y 5 a 10 años.</p>
    </div>
    <div class="facts">
     <span class="status"><span class="dot"></span><span id="mode">Conectando…</span></span>
-    <span>Próximo café: <b id="nextcafe">—</b></span>
-    <span><b id="stat-g">0</b> metas logradas · <b id="stat-w">0</b> logros celebrados</span>
+    <span><b id="stat-g">0</b> de <b id="stat-n">0</b> metas logradas</span>
    </div>
   </div>
   <div class="fig road"><svg id="route" role="img" aria-label="Camino de la pareja con sus estaciones y el avance de cada horizonte"></svg></div>
  </div>
 </header>
 <nav class="scroll" aria-label="Secciones">
- <a href="#esta-noche">Esta noche</a><a href="#su-caso">Su caso</a><a href="#rueda">Rueda</a><a href="#metas">Metas</a><a href="#rituales">Rituales</a><a href="#checkins">Check-ins</a><a href="#logros">Logros</a><a href="#aventuras">Aventuras</a><a href="#ajustes">Ajustes</a>
+ <a href="#gratitud">Gratitud</a><a href="#rueda">Rueda</a><a href="#metas">Metas</a><a href="#aventuras">Aventuras</a>
 </nav>
 <main>
-<section class="band" id="esta-noche">
- <div class="wrap cols">
-  <div>
-   <h2>Esta noche: la primera reunión de ruta</h2>
-   <p class="lead">Unas dos horas, con pausas. El objetivo no es resolver todo, sino salir con tres metas, un ritmo para revisarlas y ganas de volver a sentarse. Marquen cada punto al terminarlo.</p>
-   <label class="row small muted" for="start">Empezamos a las <input id="start" type="time" style="width:auto"></label>
-   <ol class="agenda" id="agenda">
-    <li class="step" data-min="10"><label><input type="checkbox" data-i="0" aria-label="Hecho"></label><div class="tm"><b></b><small>10 min</small></div><div><h3>Preparar el espacio</h3><p>Algo rico para picar, los celulares en otra pieza, papel y lápiz para cada uno. Un lugar cómodo, no el escritorio de trabajo.</p></div></li>
-    <li class="step" data-min="10"><label><input type="checkbox" data-i="1" aria-label="Hecho"></label><div class="tm"><b></b><small>10 min</small></div><div><h3>Abrir con gratitud</h3><p>Cada uno dice tres cosas que valora del otro y su mejor recuerdo de estos cinco años. Empezar por lo que funciona baja las defensas y recuerda por qué están juntos.</p></div></li>
-    <li class="step" data-min="5"><label><input type="checkbox" data-i="2" aria-label="Hecho"></label><div class="tm"><b></b><small>5 min</small></div><div><h3>Acordar cómo conversar</h3><ul><li>Hablar en primera persona: «yo siento», «yo necesito».</li><li>Escuchar hasta el final y resumir lo que entendiste antes de responder.</li><li>Cualquiera puede pedir una pausa de 10 minutos.</li><li>Hoy no se resuelve todo: se abre el camino.</li></ul></div></li>
-    <li class="step" data-min="20"><label><input type="checkbox" data-i="3" aria-label="Hecho"></label><div class="tm"><b></b><small>20 min</small></div><div><h3>Dónde estamos hoy: la rueda</h3><p>Cada uno puntúa en silencio, del 1 al 10, las nueve áreas de la relación. Luego comparan sin defenderse. ¿Qué área te sorprendió? ¿Qué haría subir un punto tu nota? <a class="go" href="#rueda">Ir a la rueda</a></p></div></li>
-    <li class="step" data-min="15"><label><input type="checkbox" data-i="4" aria-label="Hecho"></label><div class="tm"><b></b><small>15 min</small></div><div><h3>«Sentimos que no vamos a ningún lado»</h3><p>Cada uno completa en voz alta dos frases: «Para mí, ir a algún lado significaría…» y «Lo que me da miedo de planificar juntos es…». Escuchen sin corregir: aquí suele estar la raíz de la sensación de estancamiento.</p></div></li>
-    <li class="step" data-min="20"><label><input type="checkbox" data-i="5" aria-label="Hecho"></label><div class="tm"><b></b><small>20 min</small></div><div><h3>Soñar: un martes de 2031</h3><p>Por separado, escriban cómo es un día cualquiera de 2031, cuando cumplan diez años juntos. ¿Dónde despiertan? ¿En qué trabaja cada uno? ¿Cómo están los hijos? ¿Qué hicieron el último fin de semana? Lean en voz alta y subrayen las coincidencias: ese es su norte común.</p></div></li>
-    <li class="step" data-min="15"><label><input type="checkbox" data-i="6" aria-label="Hecho"></label><div class="tm"><b></b><small>15 min</small></div><div><h3>Nombrar los temas grandes, sin resolverlos</h3><ul><li>Los dos emprendimientos: cómo cuidamos los ingresos si ambos emprenden.</li><li>Dinero: qué es tuyo, qué es mío y qué es nuestro.</li><li>Formalizar o no la relación, y por qué.</li><li>Los hijos: el mayor de ella que quiere emigrar, el nido que se vacía, el vínculo con los hijos del otro.</li><li>Dónde y cómo queremos vivir cuando dejemos de trabajar.</li><li>Salud y cuidado mutuo.</li></ul><p>Elijan cuál abrir primero en uno de los próximos cafés.</p></div></li>
-    <li class="step" data-min="15"><label><input type="checkbox" data-i="7" aria-label="Hecho"></label><div class="tm"><b></b><small>15 min</small></div><div><h3>Elegir las primeras metas</h3><p>Una de 90 días, una de 1 a 3 años, una de 5 a 10 años y una aventura solo por diversión. Para cada una: quién la lleva, el primer paso y una fecha. El tablero ya trae propuestas para editar o borrar. <a class="go" href="#metas">Ir a las metas</a></p></div></li>
-    <li class="step" data-min="5"><label><input type="checkbox" data-i="8" aria-label="Hecho"></label><div class="tm"><b></b><small>5 min</small></div><div><h3>Acordar el ritmo</h3><p>Día y hora del café semanal, fecha de la primera noche de planificación y quién organiza la próxima cita. <a class="go" href="#ajustes">Fijar el café</a></p></div></li>
-    <li class="step" data-min="10"><label><input type="checkbox" data-i="9" aria-label="Hecho"></label><div class="tm"><b></b><small>10 min</small></div><div><h3>Cerrar celebrando</h3><p>Un brindis por los cinco años, una canción para bailar y el primer logro en el frasco: «Tuvimos nuestra primera reunión de ruta». <a class="go" href="#logros">Ir al frasco</a></p></div></li>
-   </ol>
-  </div>
-  <aside class="aside">
-   <h3>Si se pone difícil</h3>
-   <ul>
-    <li>Pidan la pausa de 10 minutos y vuelvan empezando por algo en lo que sí coinciden.</li>
-    <li>Cambien «tú siempre» por «yo necesito».</li>
-    <li>Un tema que no avanza se agenda con fecha; no se abandona.</li>
-    <li>Si el mismo tema se traba tres veces, una terapia de pareja breve es una herramienta, no un fracaso.</li>
-   </ul>
-   <h3>Qué tener a mano</h3>
-   <ul>
-    <li>Papel y lápiz para cada uno.</li>
-    <li>Esta página abierta en un teléfono o computador.</li>
-    <li>Una canción elegida por cada uno para el cierre.</li>
-   </ul>
-   <p class="small muted">Duración total: <b id="total">—</b>. Si se alargan, guarden los pasos 6 y 7 para el primer café.</p>
-  </aside>
- </div>
-</section>
-
-<section class="band alt" id="su-caso">
+<section class="band" id="gratitud">
  <div class="wrap">
-  <h2>Lo que veo en su caso</h2>
-  <p class="lead">Seis claves para parejas como ustedes: dos personas con historia, hijos adultos en transición y ganas de construir algo propio.</p>
-  <div class="notes">
-   <div class="note"><h3>Dos emprendimientos, un hogar</h3><p>El negocio de él está en etapa temprana y ella quiere algo propio. Es la combinación con más ilusión y más riesgo. Escalonen: ella valida su idea en paralelo, sin dejar aún la AFP, mientras el negocio de él alcanza un piso de ingresos. Definan juntos un número concreto (ingreso mensual o meses de colchón) que les permita dar el salto tranquilos.</p></div>
-   <div class="note"><h3>Socios antes que soñadores</h3><p>Ella sabe vender; él está construyendo. Puede haber sinergia, como la mirada comercial de ella aplicada al negocio de él, o él ayudándola a estructurar el suyo. Antes de mezclar pareja y negocio, acuerden roles, quién decide qué y cuándo se habla de trabajo en casa.</p></div>
-   <div class="note"><h3>Hijos que despegan</h3><p>Los cuatro hijos están en transición: egreso, universidad y uno que quiere emigrar. Es un duelo silencioso, sobre todo para ella, y también una oportunidad: por primera vez en años la pareja puede ser prioridad. Planifiquen cómo acompañar al que se va, incluido un ahorro para visitarlo.</p></div>
-   <div class="note"><h3>Claridad que protege a todos</h3><p>Con hijos de matrimonios anteriores, el amor necesita acuerdos escritos: qué es de cada uno y qué es común, testamento, beneficiarios de seguros y pensión, qué pasa con la casa. Formalizar cambia pensiones de sobrevivencia y herencias según el país. Ella conoce el sistema previsional por dentro; compleméntenlo con un abogado de familia.</p></div>
-   <div class="note"><h3>Lo que cada uno trae del divorcio</h3><p>Después de un divorcio es normal cuidar la independencia y evitar planes que comprometan; a menudo eso es lo que se siente como «no vamos a ningún lado». Conversen qué aprendió cada uno, qué no quiere repetir y cómo se van a reconciliar cuando discutan.</p></div>
-   <div class="note"><h3>La diversión no es el premio</h3><p>Las parejas que sostienen sus metas no esperan cumplirlas para disfrutar: agendan la diversión igual que el trabajo. Por eso cada ritual de esta guía termina en algo rico y cada mes trae una cita nueva.</p></div>
+  <h2>Abrir con gratitud</h2>
+  <p class="lead">Tres cosas que cada uno valora del otro. Escríbanlas, cámbienlas cuando quieran y vuelvan a leerlas cuando haga falta.</p>
+  <div class="grat">
+   <div class="gcol A"><h3>Lo que <span class="nA">Ella</span> valora de <span class="nB">Él</span></h3><ol class="gl"><li><textarea id="ga0" data-k="a" data-i="0" aria-label="Primera cosa que ella valora de él" placeholder="Algo que valoro de ti…"></textarea></li><li><textarea id="ga1" data-k="a" data-i="1" aria-label="Segunda cosa que ella valora de él" placeholder="Algo que valoro de ti…"></textarea></li><li><textarea id="ga2" data-k="a" data-i="2" aria-label="Tercera cosa que ella valora de él" placeholder="Algo que valoro de ti…"></textarea></li></ol><div class="row"><button type="button" class="pri" data-gs="a">Guardar</button><span class="small muted" id="gsa"></span></div></div>
+   <div class="gcol B"><h3>Lo que <span class="nB">Él</span> valora de <span class="nA">Ella</span></h3><ol class="gl"><li><textarea id="gb0" data-k="b" data-i="0" aria-label="Primera cosa que él valora de ella" placeholder="Algo que valoro de ti…"></textarea></li><li><textarea id="gb1" data-k="b" data-i="1" aria-label="Segunda cosa que él valora de ella" placeholder="Algo que valoro de ti…"></textarea></li><li><textarea id="gb2" data-k="b" data-i="2" aria-label="Tercera cosa que él valora de ella" placeholder="Algo que valoro de ti…"></textarea></li></ol><div class="row"><button type="button" class="pri" data-gs="b">Guardar</button><span class="small muted" id="gsb"></span></div></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="rueda">
+<section class="band alt" id="rueda">
  <div class="wrap">
   <h2>La rueda de la pareja</h2>
   <p class="lead">Del 1 al 10, ¿cómo está hoy cada área? Puntúen en silencio y después comparen. Repítanla cada trimestre para ver cómo cambia.</p>
@@ -229,69 +162,12 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
  </div>
 </section>
 
-<section class="band alt" id="metas">
+<section class="band" id="metas">
  <div class="wrap">
   <h2>Nuestras metas</h2>
-  <p class="lead">Las marcadas como propuesta son ideas para su caso: edítenlas, bórrenlas o agreguen las suyas. Al marcar una meta como lograda, pasa sola al frasco de logros.</p>
+  <p class="lead">Editen, agreguen o marquen como logradas sus metas. El camino de arriba avanza con ellas.</p>
   <div class="row" id="filters" style="margin-bottom:18px"></div>
   <div class="board" id="board"></div>
- </div>
-</section>
-
-<section class="band" id="rituales">
- <div class="wrap">
-  <h2>Rituales para no perder el rumbo</h2>
-  <p class="lead">Flexibles a propósito: si una semana no se puede, se mueve, pero no se salta dos veces seguidas.</p>
-  <div class="rits">
-   <div class="rit"><div class="when">Cada semana · 30 min</div><h3>Café de pareja</h3><ol><li>¿Qué te agradezco de esta semana?</li><li>Miramos el tablero: ¿qué avanzó y qué se trabó?</li><li>¿Qué necesito de ti la próxima semana?</li><li>¿Qué haremos de divertido?</li></ol><p class="small muted">Anoten el check-in. Un tema difícil se agenda aparte.</p></div>
-   <div class="rit"><div class="when">Cada mes · 1 hora y una cita</div><h3>Noche de planificación</h3><ol><li>Números del hogar y de los negocios.</li><li>Mover el progreso de las metas.</li><li>Elegir una aventura del banco.</li><li>Salir: organiza uno, el mes siguiente el otro.</li></ol></div>
-   <div class="rit"><div class="when">Cada trimestre · un día</div><h3>Retiro de ruta</h3><ol><li>Fuera de casa si se puede.</li><li>Volver a puntuar la rueda.</li><li>Cerrar las metas de 90 días: celebrar, soltar o rediseñar.</li><li>Elegir las nuevas.</li></ol></div>
-   <div class="rit"><div class="when">Cada año · aniversario</div><h3>Revisión del año</h3><ol><li>Leer el frasco de logros completo.</li><li>Escribirse una carta.</li><li>Actualizar el martes de 2031.</li><li>Ajustar las metas de largo plazo.</li></ol></div>
-  </div>
- </div>
-</section>
-
-<section class="band alt" id="checkins">
- <div class="wrap logs">
-  <form id="cif">
-   <h2>Check-in semanal</h2>
-   <p class="lead">Dos minutos al final del café. Con el tiempo, este registro les muestra que sí van a algún lado.</p>
-   <div class="two">
-    <div><label class="f" for="ci-d">Fecha</label><input id="ci-d" type="date" required></div>
-    <div></div>
-    <div><label class="f" for="ci-a">Cómo llega <span class="nA">Ella</span></label><select id="ci-a"></select></div>
-    <div><label class="f" for="ci-b">Cómo llega <span class="nB">Él</span></label><select id="ci-b"></select></div>
-   </div>
-   <label class="f" for="ci-g">Lo que funcionó</label><textarea id="ci-g"></textarea>
-   <label class="f" for="ci-j">Lo que ajustamos</label><textarea id="ci-j"></textarea>
-   <label class="f" for="ci-n">Próximo paso o próxima cita</label><input id="ci-n" type="text">
-   <div class="row" style="margin-top:14px"><button class="pri" type="submit">Guardar check-in</button></div>
-  </form>
-  <div><h3 style="margin-bottom:8px">Historial</h3><div id="cilist"></div></div>
- </div>
-</section>
-
-<section class="band" id="logros">
- <div class="wrap jarwrap">
-  <div>
-   <h2>El frasco de logros</h2>
-   <p class="lead">Cada logro es una piedra en el frasco. Cuanto más grande, más grande la celebración.</p>
-   <div class="fig jar"><svg id="jar" role="img" aria-label="Frasco con un círculo por cada logro"></svg></div>
-   <div class="legend"><span><i style="background:var(--gold)"></i>Pequeño</span><span><i style="background:var(--coral)"></i>Mediano</span><span><i style="background:var(--el)"></i>Grande</span></div>
-  </div>
-  <div>
-   <form id="wif">
-    <label class="f" for="wi-t">¿Qué lograron?</label><input id="wi-t" type="text" required placeholder="Tuvimos nuestra primera reunión de ruta">
-    <div class="two">
-     <div><label class="f" for="wi-s">Tamaño</label><select id="wi-s"><option value="p">Pequeño</option><option value="m">Mediano</option><option value="g">Grande</option></select></div>
-     <div><label class="f" for="wi-c">Cómo lo celebramos</label><input id="wi-c" type="text" list="cels"></div>
-    </div>
-    <datalist id="cels"></datalist>
-    <p class="small muted" id="celhint"></p>
-    <div class="row"><button class="pri" type="submit">Echar al frasco</button></div>
-   </form>
-   <div id="wlist" style="margin-top:18px"></div>
-  </div>
  </div>
 </section>
 
@@ -301,35 +177,14 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
    <h2>Banco de aventuras</h2>
    <button class="pri" id="surprise" type="button">Sorpréndannos</button>
   </div>
-  <p class="lead">Para la cita del mes o un domingo cualquiera. Marquen las que ya hicieron y sumen las suyas.</p>
+  <p class="lead">Para una cita o un domingo cualquiera. Marquen las que ya hicieron y sumen las suyas.</p>
   <form class="row" id="idf"><input id="id-t" type="text" placeholder="Nueva aventura" style="flex:1 1 240px" required><button type="submit">Agregar</button></form>
   <div class="ideas" id="ideas"></div>
  </div>
 </section>
 
-<section class="band" id="ajustes">
- <div class="wrap cols">
-  <form id="setf">
-   <h2>Ajustes</h2>
-   <div class="two">
-    <div><label class="f" for="set-a">Nombre de ella</label><input id="set-a" type="text"></div>
-    <div><label class="f" for="set-b">Nombre de él</label><input id="set-b" type="text"></div>
-    <div><label class="f" for="set-day">Día del café semanal</label><select id="set-day"><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option></select></div>
-    <div><label class="f" for="set-time">Hora</label><input id="set-time" type="time"></div>
-   </div>
-   <div class="row" style="margin-top:14px"><button class="pri" type="submit">Guardar ajustes</button></div>
-  </form>
-  <div class="aside">
-   <h3>Respaldo</h3>
-   <p class="small muted">Copien sus datos para guardarlos aparte, o peguen un respaldo para restaurarlo.</p>
-   <div class="row"><button type="button" id="copy">Copiar respaldo</button></div>
-   <label class="f" for="imp">Pegar respaldo</label><textarea id="imp"></textarea>
-   <div class="row" style="margin-top:10px"><button type="button" id="restore">Restaurar</button></div>
-  </div>
- </div>
-</section>
 </main>
-<footer><div class="wrap">Las metas cargadas al inicio son propuestas para su situación; cámbienlas por las suyas. Las referencias a pensiones y formalización son generales: confírmenlas con un profesional de su país.</div></footer>
+<footer><div class="wrap">Lo que escriban aquí se guarda en la página. Las referencias a pensiones son generales: confírmenlas con un profesional de su país.</div></footer>
 
 <div class="ov" id="ed" hidden>
  <form class="sheet" id="edf">
@@ -348,36 +203,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 </div>
 <div id="toast" hidden role="status"><span id="tmsg"></span><button type="button" class="sm" id="tbtn" hidden>Deshacer</button></div>
 </div>
-<script type="application/json" id="st">{"names":{"a":"Ella","b":"Él"},"start":"20:00","cafe":{"day":0,"time":"19:00"},"agenda":[],"wheel":{"a":[5,5,5,5,5,5,5,5,5],"b":[5,5,5,5,5,5,5,5,5],"saved":""},"goals":[
-{"id":"g1","t":"Café de pareja cada semana, 30 minutos","h":"c","a":0,"w":"J","p":0,"n":"Elegir día y hora esta noche","d":"2027-03-06","s":1},
-{"id":"g2","t":"Presupuesto del hogar a la vista: ingresos, gastos y ahorro","h":"c","a":2,"w":"J","p":0,"n":"Revisar juntos los gastos del último mes","d":"2027-03-06","s":1},
-{"id":"g3","t":"Negocio de él: una meta medible a 90 días, revisada cada semana","h":"c","a":3,"w":"B","p":0,"n":"Definir la cifra: clientes, ventas o ingreso","d":"2027-03-06","s":1},
-{"id":"g4","t":"Proyecto propio de ella: 3 ideas y 10 conversaciones con posibles clientes","h":"c","a":3,"w":"A","p":0,"n":"Anotar las ideas que ya tiene en mente","d":"2027-03-06","s":1},
-{"id":"g5","t":"Escapada de fin de semana, solo los dos","h":"c","a":7,"w":"J","p":0,"n":"Elegir fecha y destino","d":"2027-03-06","s":1},
-{"id":"g6","t":"Chequeo médico anual y caminar juntos 3 veces por semana","h":"c","a":5,"w":"J","p":0,"n":"Pedir las horas médicas","d":"2027-03-06","s":1},
-{"id":"g7","t":"Negocio de él con ingreso estable, o una decisión clara de cambiar de rumbo","h":"m","a":3,"w":"B","p":0,"n":"Fijar la fecha de revisión a 12 meses","d":"","s":1},
-{"id":"g8","t":"Lanzar el proyecto de ella con un colchón de 6 meses de gastos","h":"m","a":3,"w":"A","p":0,"n":"Calcular cuánto es ese colchón","d":"","s":1},
-{"id":"g9","t":"Fondo de emergencia del hogar: 6 meses de gastos","h":"m","a":2,"w":"J","p":0,"n":"Abrir una cuenta de ahorro común","d":"","s":1},
-{"id":"g10","t":"Decidir cómo formalizar nuestro vínculo: matrimonio, unión civil o acuerdo","h":"m","a":8,"w":"J","p":0,"n":"Conversarlo en un café y consultar a un abogado","d":"","s":1},
-{"id":"g11","t":"Visitar al hijo mayor de ella en su nuevo país","h":"m","a":4,"w":"J","p":0,"n":"Abrir un ahorro para el viaje","d":"","s":1},
-{"id":"g12","t":"Plan de jubilación: a qué edad, dónde y con qué ingresos","h":"l","a":8,"w":"J","p":0,"n":"Proyectar las pensiones de ambos","d":"","s":1},
-{"id":"g13","t":"Testamento, beneficiarios y acuerdos patrimoniales claros para los cuatro hijos","h":"l","a":4,"w":"J","p":0,"n":"Hacer un inventario de lo que es de cada uno","d":"","s":1},
-{"id":"g14","t":"El viaje soñado por nuestros 10 años juntos, en 2031","h":"l","a":7,"w":"J","p":0,"n":"Cada uno propone tres destinos","d":"","s":1}],
-"checks":[],"wins":[],"ideas":[
-{"id":"i1","t":"Volver al lugar de nuestra primera cita","x":0},
-{"id":"i2","t":"Cocinar juntos un plato del país que soñamos visitar","x":0},
-{"id":"i3","t":"Clase de baile de prueba","x":0},
-{"id":"i4","t":"Caminata con picnic","x":0},
-{"id":"i5","t":"Cine en casa: cada uno elige una película que marcó su vida","x":0},
-{"id":"i6","t":"Las 36 preguntas para enamorarse, con una copa de vino","x":0},
-{"id":"i7","t":"Ver el amanecer desde un mirador","x":0},
-{"id":"i8","t":"Escapada de una noche a un pueblo cercano","x":0},
-{"id":"i9","t":"Armar el álbum de nuestros cinco años","x":0},
-{"id":"i10","t":"Taller de cerámica, cocina o cata","x":0},
-{"id":"i11","t":"Tarde sin pantallas: juego de mesa y música","x":0},
-{"id":"i12","t":"Planear el viaje de los 10 años con mapas y presupuesto","x":0},
-{"id":"i13","t":"Almuerzo con los cuatro hijos","x":0},
-{"id":"i14","t":"Un día de turistas en nuestra propia ciudad","x":0}],"savedAt":""}</script>
+<script type="application/json" id="st">{"names": {"a": "Ella", "b": "Él"}, "wheel": {"a": [5, 5, 5, 5, 5, 5, 5, 5, 5], "b": [5, 5, 5, 5, 5, 5, 5, 5, 5], "saved": ""}, "grat": {"a": ["", "", ""], "b": ["", "", ""]}, "goals": [{"id": "g5", "t": "Escapada de fin de semana, solo los dos", "h": "c", "a": 7, "w": "J", "p": 0, "n": "Elegir fecha y destino", "d": "2027-03-06", "s": 1}, {"id": "g12", "t": "Plan de jubilación: a qué edad, dónde y con qué ingresos", "h": "l", "a": 8, "w": "J", "p": 0, "n": "Proyectar las pensiones de ambos", "d": "", "s": 1}, {"id": "zb6v11a", "done": false, "t": "Viaje por nuestros 5 años", "h": "m", "w": "J", "a": 7, "d": "", "p": 0, "n": "", "s": 0}], "ideas": [{"id": "i1", "t": "Volver al lugar de nuestra primera cita", "x": 0}, {"id": "i3", "t": "Clase de baile de prueba", "x": 0}, {"id": "i4", "t": "Caminata con picnic", "x": 0}, {"id": "i8", "t": "Escapada de una noche a un pueblo cercano", "x": 0}, {"id": "i9", "t": "Armar el álbum de nuestros cinco años", "x": 0}, {"id": "i12", "t": "Planear el viaje de los 5 años con mapas y presupuesto", "x": 0}, {"id": "i14", "t": "Un día de turistas en nuestra propia ciudad", "x": 0}], "savedAt": "2026-12-06T22:30:24.872Z"}</script>
 <script id="js">{
 const ROOT=document.getElementById('root').innerHTML;
 const CSS=document.getElementById('css').textContent;
@@ -390,14 +216,11 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const fmt=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return d+' '+MES[m-1]+' '+y};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const AREAS=[['Comunicación','Comunic.'],['Intimidad','Intimidad'],['Finanzas','Finanzas'],['Trabajo','Trabajo'],['Hijos y familia','Familia'],['Salud','Salud'],['Hogar','Hogar'],['Diversión','Diversión'],['Futuro común','Futuro']];
 const HZ={c:['90 días','próximos tres meses'],m:['1 a 3 años','2027 a 2029'],l:['5 a 10 años','2031 en adelante']};
-const MOODS=['','1 · Difícil','2 · Regular','3 · Bien','4 · Muy bien','5 · Excelente'];
-const CEL={p:['Postre favorito','Bailar una canción en la cocina','Nota escrita a mano para el otro'],m:['Cena en un lugar nuevo','Masaje o tarde de spa en casa','Un día sin pantallas, solo los dos'],g:['Escapada de fin de semana','Regalo-experiencia compartido','Celebración con los hijos']};
-const blank=()=>({names:{a:'Ella',b:'Él'},start:'20:00',cafe:{day:0,time:'19:00'},agenda:[],wheel:{a:Array(9).fill(5),b:Array(9).fill(5),saved:''},goals:[],checks:[],wins:[],ideas:[],savedAt:''});
+const blank=()=>({names:{a:'Ella',b:'Él'},wheel:{a:Array(9).fill(5),b:Array(9).fill(5),saved:''},grat:{a:['','',''],b:['','','']},goals:[],ideas:[],savedAt:''});
 let S;try{S=Object.assign(blank(),JSON.parse($('#st').textContent))}catch(e){S=blank()}
 const who=w=>w==='A'?S.names.a:w==='B'?S.names.b:'Juntos';
 
@@ -413,8 +236,10 @@ const ready=(async()=>{
 const doc=()=>{const E='</'+'script>';const json=JSON.stringify(S).replace(/</g,'\\u003c');
  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Nuestra ruta de pareja</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="'+FONT+'" rel="stylesheet">\n<style id="css">'+CSS+'</style>\n</head>\n<body>\n<div id="root">'+ROOT+'</div>\n<script type="application/json" id="st">'+json+E+'\n<script id="js">'+JS+E+'\n</body>\n</html>\n'};
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S));setMode('Guardado en este navegador')}catch(e){setMode('No se pudo guardar')}};
+const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|date)$/.test(a.type)))&&$('#ed').hidden};
 async function flush(){
  await ready;
+ if(typing()){timer=setTimeout(flush,2500);return}
  if(mode==='shared'){
   try{try{sessionStorage.setItem(LS+'.y',String(Math.round(scrollY)))}catch(e){}await art.publish(doc());setMode('Guardado para los dos')}
   catch(e){const m=String((e&&(e.code||e.message))||e);
@@ -467,16 +292,11 @@ function drawRoute(){
 }
 const roR=new ResizeObserver(drawRoute);roR.observe($('#route'));
 
-/* ---------- agenda ---------- */
-function renderAgenda(){
- $('#start').value=S.start||'20:00';
- let [h,m]=(S.start||'20:00').split(':').map(Number);let t=h*60+m,tot=0;
- $$('#agenda .step').forEach((li,i)=>{const mins=+li.dataset.min;li.querySelector('.tm b').textContent=pad(Math.floor(t/60)%24)+':'+pad(t%60);t+=mins;tot+=mins;
-  const on=S.agenda.includes(i);li.classList.toggle('ok',on);li.querySelector('input').checked=on});
- $('#total').textContent=Math.floor(tot/60)+' h '+pad(tot%60)+' min';
-}
-$('#agenda').addEventListener('change',e=>{const i=+e.target.dataset.i;if(Number.isNaN(i))return;S.agenda=S.agenda.filter(x=>x!==i);if(e.target.checked)S.agenda.push(i);renderAgenda();save(3000)});
-$('#start').addEventListener('change',e=>{if(!e.target.value)return;S.start=e.target.value;renderAgenda();save(3000)});
+/* ---------- gratitude ---------- */
+function renderGrat(){['a','b'].forEach(k=>{S.grat[k].forEach((v,i)=>{const t=$('#g'+k+i);if(t)t.value=v||''});$('#gs'+k).textContent=''})}
+$('#gratitud').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;S.grat[t.dataset.k][+t.dataset.i]=t.value;$('#gs'+t.dataset.k).textContent='Sin guardar'});
+$('#gratitud').addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA'&&$('#gs'+e.target.dataset.k).textContent==='Sin guardar')save(2500)});
+$('#gratitud').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;const k=b.dataset.gs;S.grat[k]=S.grat[k].map(v=>v.trim());$('#gs'+k).textContent='Guardado';save(300)});
 
 /* ---------- wheel ---------- */
 let wheelDirty=false;
@@ -529,7 +349,6 @@ function renderGoals(){
  $('#board').innerHTML=['c','m','l'].map(h=>{const all=S.goals.filter(g=>g.h===h),gs=all.filter(g=>filt==='all'||g.w===filt),k=hzStat(h);
   return '<div><div class="colh"><h3>'+HZ[h][0]+'</h3><small>'+k.d+' de '+k.n+' · '+k.p+'%</small></div>'+(gs.length?gs.map(goalCard).join(''):'<p class="empty">Nada aquí todavía.</p>')+'<button type="button" class="addg" data-add="'+h+'">Agregar meta</button></div>'}).join('');
 }
-function celFor(h){return h==='c'?['m',CEL.m[0]]:['g',CEL.g[0]]}
 $('#board').addEventListener('click',e=>{
  const add=e.target.closest('[data-add]');if(add){openEd(null,add.dataset.add);return}
  const b=e.target.closest('[data-a]');if(!b)return;const g=S.goals.find(x=>x.id===b.closest('.goal').dataset.id);if(!g)return;
@@ -539,9 +358,8 @@ $('#board').addEventListener('click',e=>{
  if(a==='done'){if(g.done){g.done=false;g.p=Math.min(g.p,90);renderGoalsAll();save()}else markDone(g)}
 });
 function markDone(g){
- g.done=true;g.p=100;g.s=0;const [sz,c]=celFor(g.h);const w={id:uid(),d:today(),t:'Meta lograda: '+g.t,z:sz,c:c,g:g.id};S.wins.unshift(w);
- renderGoalsAll();renderWins();save(5500);
- toast('¡Logrado! Pasó al frasco. Celebración sugerida: '+c+'.',()=>{g.done=false;g.p=90;S.wins=S.wins.filter(x=>x.id!==w.id);renderGoalsAll();renderWins();save()});
+ const prev=g.p;g.done=true;g.p=100;g.s=0;renderGoalsAll();save(5500);
+ toast('¡Meta lograda! Celébrenlo.',()=>{g.done=false;g.p=prev===100?90:prev;renderGoalsAll();save()});
 }
 function renderGoalsAll(){renderGoals();drawRoute();renderStats()}
 let edId=null;
@@ -567,46 +385,6 @@ $('#edf').addEventListener('submit',e=>{e.preventDefault();
 $('#ed-del').addEventListener('click',()=>{const i=S.goals.findIndex(x=>x.id===edId);if(i<0)return;const [g]=S.goals.splice(i,1);closeEd();renderGoalsAll();save(5500);
  toast('Meta eliminada.',()=>{S.goals.splice(i,0,g);renderGoalsAll();save()})});
 
-/* ---------- check-ins ---------- */
-function renderChecks(){
- $('#ci-a').innerHTML=$('#ci-b').innerHTML=MOODS.slice(1).map((m,i)=>'<option value="'+(i+1)+'"'+(i===3?' selected':'')+'>'+m+'</option>').join('');
- if(!$('#ci-d').value)$('#ci-d').value=today();
- $('#cilist').innerHTML=S.checks.length?S.checks.map(c=>'<div class="entry"><div class="eh"><b>'+esc(fmt(c.d))+'</b><span class="chip A">'+esc(S.names.a)+' '+esc(c.a)+'/5</span><span class="chip B">'+esc(S.names.b)+' '+esc(c.b)+'/5</span><button type="button" class="sm del" data-del="'+esc(c.id)+'">Borrar</button></div><dl>'+(c.g?'<dt>Funcionó</dt><dd>'+esc(c.g)+'</dd>':'')+(c.j?'<dt>Ajustamos</dt><dd>'+esc(c.j)+'</dd>':'')+(c.n?'<dt>Próximo</dt><dd>'+esc(c.n)+'</dd>':'')+'</dl></div>').join(''):'<p class="empty">Aún no hay check-ins. El primero puede ser el próximo café; usen las cuatro preguntas del ritual semanal.</p>';
-}
-$('#cif').addEventListener('submit',e=>{e.preventDefault();
- S.checks.unshift({id:uid(),d:$('#ci-d').value||today(),a:+$('#ci-a').value,b:+$('#ci-b').value,g:$('#ci-g').value.trim(),j:$('#ci-j').value.trim(),n:$('#ci-n').value.trim()});
- S.checks.sort((x,y)=>y.d.localeCompare(x.d));['#ci-g','#ci-j','#ci-n'].forEach(q=>$(q).value='');renderChecks();save();toast('Check-in guardado.')});
-$('#cilist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=S.checks.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const [c]=S.checks.splice(i,1);renderChecks();save(5500);
- toast('Check-in borrado.',()=>{S.checks.splice(i,0,c);renderChecks();save()})});
-
-/* ---------- wins ---------- */
-const ZN={p:'Pequeño',m:'Mediano',g:'Grande'};
-function celHint(){const z=$('#wi-s').value;$('#cels').innerHTML=CEL[z].map(c=>'<option value="'+c+'">').join('');$('#celhint').textContent='Ideas: '+CEL[z].join(' · ')+'.'}
-$('#wi-s').addEventListener('change',celHint);
-function drawJar(){
- const s=$('#jar');const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const jw=Math.min(W*.8,250),jx=(W-jw)/2,top=24,bot=H-14,nw=jw*.62,nx=(W-nw)/2;
- let o='<path d="M'+nx+','+top+' L'+nx+','+(top+26)+' C'+jx+','+(top+40)+' '+jx+','+(top+60)+' '+jx+','+(top+80)+' L'+jx+','+(bot-20)+' Q'+jx+','+bot+' '+(jx+20)+','+bot+' L'+(jx+jw-20)+','+bot+' Q'+(jx+jw)+','+bot+' '+(jx+jw)+','+(bot-20)+' L'+(jx+jw)+','+(top+80)+' C'+(jx+jw)+','+(top+60)+' '+(jx+jw)+','+(top+40)+' '+(nx+nw)+','+(top+26)+' L'+(nx+nw)+','+top+' Z" style="fill:color-mix(in srgb,var(--el) 6%,transparent)" stroke="var(--mut)" stroke-width="2.5" stroke-linejoin="round"/>';
- o+='<rect x="'+(nx-8)+'" y="'+(top-14)+'" width="'+(nw+16)+'" height="16" rx="5" fill="var(--mut)"/>';
- const r=13,per=Math.max(1,Math.floor((jw-24)/(r*2+4)));
- const col={p:'var(--gold)',m:'var(--coral)',g:'var(--el)'};
- const ws=S.wins.slice().reverse(),max=per*Math.floor((bot-top-110)/(r*2+2));
- ws.slice(0,max).forEach((w,i)=>{const row=Math.floor(i/per),c=i%per,off=row%2?r+2:0;let x=jx+12+r+c*(r*2+4)+off;if(x>jx+jw-12-r)x-=r*2+4;const y=bot-10-r-row*(r*2+1);
-  o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+(col[w.z]||col.p)+'"/><circle cx="'+(x-4).toFixed(1)+'" cy="'+(y-4).toFixed(1)+'" r="3.5" fill="#fff" opacity=".55"/>'});
- if(!S.wins.length)o+='<text x="'+W/2+'" y="'+(bot-40)+'" text-anchor="middle" font-size="14" fill="var(--mut)">Vacío, por ahora</text>';
- else o+='<text x="'+W/2+'" y="'+(top+56)+'" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">'+S.wins.length+(S.wins.length===1?' logro':' logros')+'</text>';
- s.innerHTML=o;
-}
-const roJ=new ResizeObserver(drawJar);roJ.observe($('#jar'));
-function renderWins(){
- $('#wlist').innerHTML=S.wins.length?S.wins.map(w=>'<div class="win"><time>'+esc(fmt(w.d))+'</time><div><b>'+esc(w.t)+'</b><div class="small muted">'+esc(ZN[w.z]||'')+(w.c?' · '+esc(w.c):'')+'</div></div><button type="button" class="sm" data-del="'+esc(w.id)+'">Borrar</button></div>').join(''):'<p class="empty">El primero puede ser el de esta noche: «Tuvimos nuestra primera reunión de ruta».</p>';
- drawJar();renderStats();
-}
-$('#wif').addEventListener('submit',e=>{e.preventDefault();const t=$('#wi-t').value.trim();if(!t)return;const z=$('#wi-s').value;
- S.wins.unshift({id:uid(),d:today(),t,z,c:$('#wi-c').value.trim()||CEL[z][0]});$('#wi-t').value='';$('#wi-c').value='';renderWins();save();toast('¡Al frasco! Ahora, a celebrar.')});
-$('#wlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=S.wins.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const [w]=S.wins.splice(i,1);renderWins();save(5500);
- toast('Logro borrado.',()=>{S.wins.splice(i,0,w);renderWins();save()})});
-
 /* ---------- ideas ---------- */
 function renderIdeas(){
  $('#ideas').innerHTML=S.ideas.map(x=>'<label class="idea'+(x.x?' dn':'')+'" data-id="'+esc(x.id)+'"><input type="checkbox"'+(x.x?' checked':'')+' aria-label="Lo hicimos"><span>'+esc(x.t)+'</span></label>').join('');
@@ -617,26 +395,10 @@ $('#surprise').addEventListener('click',()=>{const open=S.ideas.filter(i=>!i.x);
  const pick=open[Math.floor(Math.random()*open.length)];$$('.idea').forEach(l=>l.classList.toggle('pick',l.dataset.id===pick.id));
  const el=$$('.idea').find(l=>l.dataset.id===pick.id);if(el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});toast('Esta vez: '+pick.t)});
 
-/* ---------- settings, stats, backup ---------- */
-function nextCafe(){
- const [h,m]=(S.cafe.time||'19:00').split(':').map(Number),now=new Date(),d=new Date(now);
- let diff=(S.cafe.day-now.getDay()+7)%7;d.setDate(now.getDate()+diff);d.setHours(h,m,0,0);if(d<now)d.setDate(d.getDate()+7);
- return DIAS[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]+' · '+pad(h)+':'+pad(m);
-}
-function renderStats(){$('#stat-g').textContent=S.goals.filter(g=>g.done).length;$('#stat-w').textContent=S.wins.length;$('#nextcafe').textContent=nextCafe()}
-function renderSettings(){
- $('#set-a').value=S.names.a;$('#set-b').value=S.names.b;$('#set-day').value=S.cafe.day;$('#set-time').value=S.cafe.time;
- $$('.nA').forEach(e=>e.textContent=S.names.a);$$('.nB').forEach(e=>e.textContent=S.names.b);
-}
-$('#setf').addEventListener('submit',e=>{e.preventDefault();S.names={a:$('#set-a').value.trim()||'Ella',b:$('#set-b').value.trim()||'Él'};S.cafe={day:+$('#set-day').value,time:$('#set-time').value||'19:00'};renderAll();save();toast('Ajustes guardados.')});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Respaldo copiado.')}catch(e){$('#imp').value=JSON.stringify(S);$('#imp').select();toast('Cópienlo desde el cuadro de texto.')}});
-let armed=false;
-$('#restore').addEventListener('click',()=>{let d;try{d=JSON.parse($('#imp').value)}catch(e){toast('Ese texto no es un respaldo válido.');return}
- if(!d||!Array.isArray(d.goals)){toast('Ese texto no es un respaldo válido.');return}
- if(!armed){armed=true;$('#restore').textContent='Confirmar: reemplazar todo';return}
- armed=false;$('#restore').textContent='Restaurar';S=Object.assign(blank(),d);$('#imp').value='';renderAll();save();toast('Respaldo restaurado.')});
-
-function renderAll(){renderSettings();renderAgenda();renderSliders();drawWheel();renderInsight();renderFilters();renderGoals();drawRoute();renderChecks();celHint();renderWins();renderIdeas();renderStats()}
+/* ---------- stats ---------- */
+function renderStats(){$('#stat-g').textContent=S.goals.filter(g=>g.done).length;$('#stat-n').textContent=S.goals.length}
+function renderNames(){$$('.nA').forEach(e=>e.textContent=S.names.a);$$('.nB').forEach(e=>e.textContent=S.names.b)}
+function renderAll(){renderNames();renderGrat();renderSliders();drawWheel();renderInsight();renderFilters();renderGoals();drawRoute();renderIdeas();renderStats()}
 renderAll();
 }</script>
 </body>
